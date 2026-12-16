@@ -10,9 +10,9 @@ import {
   nextStage,
   lineProgress,
   daysToChristmasEve,
-} from "../site/js/logic.js";
-import { createStore } from "../site/js/store.js";
-import { DEFAULTS, CUTOFF } from "../site/js/data.js";
+} from "../src/lib/logic.js";
+import { createStore } from "../src/lib/store.js";
+import { DEFAULTS, CUTOFF } from "../src/lib/data.js";
 
 const items = (...givers) => givers.map((giver, i) => ({ id: `i${i}`, name: `Item ${i}`, giver }));
 

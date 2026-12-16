@@ -1,4 +1,4 @@
-# Runs the tests and publishes site/ with GitHub Pages on every push to main.
+# Runs the tests, builds the app and publishes it with GitHub Pages on every push to main.
 #
 # One-time setup:
 #   Settings > Pages > Build and deployment > Source: GitHub Actions
@@ -20,27 +20,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - name: Run the tests
-        run: node --test tests/*.test.js
+        run: npm test
+      - name: Build
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   publish:
-    needs: test
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy-again.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
       # GitHub sometimes takes a few seconds to list a new upload, and deploy-pages
       # fails before creating a deployment if it looks too soon, so a retry is safe.
       - id: deploy

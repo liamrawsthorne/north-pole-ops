@@ -8,12 +8,12 @@ Live at [liamrawsthorne.github.io/north-pole-ops](https://liamrawsthorne.github.
 
 | Stage | Tool | Who uses it | What it does |
 | --- | --- | --- | --- |
-| Wish | [Wishline](site/wishline.html) | Parents | Turns a letter into a wishlist. Parents mark which gifts come from Santa and which from family, get warned about duplicates, and are nudged to keep Santa's gifts small so children who compare notes find it fair. |
-| Check | [Nice notes](site/nice-notes.html) | Elves | Logs the kind things children do. It replaces the naughty list and is never used to hold presents back. |
-| Make | [Workshop board](site/workshop.html) | Elf shift leads | The build queue, late wish changes to accept or decline, shifts and protected breaks. |
-| Prepare | [Doorstep notes](site/doorstep.html) | Parents | How Santa gets in when there's no chimney, pets, bedtime and what's left out. |
-| Deliver | [Sleigh ops](site/sleigh-ops.html) | Santa and the ops desk | The night as it happens: time zones delivered, sack, reindeer stamina, weather and the next stops. |
-| After | [Boxing Day desk](site/boxing-day.html) | Parents | Swaps, repairs, thank-you letters and what the child loved most. |
+| Wish | Wishline | Parents | Turns a letter into a wishlist. Parents mark which gifts come from Santa and which from family, get warned about duplicates, and are nudged to keep Santa's gifts small so children who compare notes find it fair. |
+| Check | Nice notes | Elves | Logs the kind things children do. It replaces the naughty list and is never used to hold presents back. |
+| Make | Workshop board | Elf shift leads | The build queue, late wish changes to accept or decline, shifts and protected breaks. |
+| Prepare | Doorstep notes | Parents | How Santa gets in when there's no chimney, pets, bedtime and what's left out. |
+| Deliver | Sleigh ops | Santa and the ops desk | The night as it happens: time zones delivered, sack, reindeer stamina, weather and the next stops. |
+| After | Boxing Day desk | Parents | Swaps, repairs, thank-you letters and what the child loved most. |
 
 ## How the tools connect
 
@@ -24,7 +24,7 @@ Live at [liamrawsthorne.github.io/north-pole-ops](https://liamrawsthorne.github.
 
 ## A demo with made-up families
 
-Everyone in it (Maya, Dan, Juniper the elf) is made up. Anything a visitor changes is kept in their own browser's local storage and never sent anywhere; "Reset the demo" at the foot of every page puts the sample families back.
+Everyone in it (Maya, Dan, Juniper the elf) is made up. Anything a visitor changes is kept in their own browser's local storage and never sent anywhere; "Reset the demo" in the sidebar puts the sample families back.
 
 ## Sleigh ops and the real clock
 
@@ -32,15 +32,18 @@ Santa reaches each time zone at its local midnight, so the night runs west in 27
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript modules in `site/`, with no build step. Shared pieces:
+A [shadcn/ui](https://ui.shadcn.com) dashboard: React, Vite, Tailwind CSS and Radix, with the sidebar layout, cards, tables and form controls from shadcn's components. Pages use hash routes (`#/wishline`), so they work on GitHub Pages without server rewrites. There's a light and a dark theme.
 
-- `site/js/data.js`: the sample families and starting data
-- `site/js/store.js`: the demo state in local storage
-- `site/js/logic.js`: wishlist, cut-off and workshop rules
-- `site/js/night.js`: the Christmas Eve model behind Sleigh ops
-- `site/js/ui.js`: a small DOM helper, icons, and the header and footer
+- `src/pages/`: the overview and one page per tool
+- `src/components/`: the sidebar, header and stat cards; `src/components/ui/` holds the shadcn components
+- `src/lib/data.js`: the sample families and starting data
+- `src/lib/store.js` and `src/lib/use-demo.ts`: the demo state in local storage, shared by every page
+- `src/lib/logic.js`: wishlist, cut-off and workshop rules
+- `src/lib/night.js`: the Christmas Eve model behind Sleigh ops
 
-`.github/workflows/pages.yml` runs the tests and publishes `site/` with GitHub Pages on every push to `main`.
+The rules in `logic.js` and `night.js` are plain JavaScript with no React, so the tests run them directly with Node's built-in test runner.
+
+`.github/workflows/pages.yml` runs the tests, builds the app and publishes it with GitHub Pages on every push to `main`.
 
 ## Setup
 
@@ -49,8 +52,10 @@ Settings > Pages > Build and deployment > Source: **GitHub Actions**. Then push 
 ## Run it locally
 
 ```
-npm run serve     # then open http://localhost:8000
-npm test          # node's built-in test runner, no installs needed
+npm install
+npm run dev       # then open the address it prints
+npm test          # the logic tests
+npm run build     # the production build, in dist/
 ```
 
-The pages load as JavaScript modules, so open them through the local server rather than straight from the file.
+Add more shadcn components with `npx shadcn@latest add <name>`.

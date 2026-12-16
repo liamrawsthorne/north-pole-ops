@@ -14,7 +14,7 @@ import {
   formatUTC,
   zoneLabel,
   ZONES,
-} from "../site/js/night.js";
+} from "../src/lib/night.js";
 
 const utc = (y, mo, d, h = 0, mi = 0) => Date.UTC(y, mo - 1, d, h, mi);
 
