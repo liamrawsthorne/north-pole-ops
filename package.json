@@ -1,0 +1,10 @@
+{
+  "name": "north-pole-ops",
+  "private": true,
+  "type": "module",
+  "description": "A service system for running Christmas at the North Pole, as a static demo site.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "cd site && python3 -m http.server 8000"
+  }
+}
