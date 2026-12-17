@@ -31,7 +31,7 @@ import { useDemo } from "@/lib/use-demo"
 import { cn } from "@/lib/utils"
 
 const MINUTE = 60000
-const OVER: Record<string, string> = { "0": "the UK", "1": "Europe", "2": "Greece and Finland", "-4": "Atlantic Canada", "-12": "Baker Island" }
+const OVER: Record<string, string> = { "0": "the UK", "1": "Europe", "2": "Greece and Finland", "-1": "the Azores", "-4": "Atlantic Canada", "-12": "Baker Island" }
 const WEATHER_ICON = { Fog: CloudFogIcon, Snow: CloudSnowIcon, Wind: WindIcon, Clear: SunIcon } as Record<string, typeof SunIcon>
 
 const shortOffset = (o: number) => (o === 0 ? "0" : o > 0 ? `+${o}` : `\u2212${Math.abs(o)}`)

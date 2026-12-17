@@ -2,7 +2,12 @@
 
 A service system for running Christmas at the North Pole, from a child's first letter to Boxing Day. It's a playful service design project: six tools, each fixing one stage of the journey, that pass work along to each other.
 
-Live at [liamrawsthorne.github.io/north-pole-ops](https://liamrawsthorne.github.io/north-pole-ops/).
+There are two versions of the same tools, sharing one set of data and rules:
+
+- **The dashboard**, a shadcn/ui admin dashboard: [liamrawsthorne.github.io/north-pole-ops](https://liamrawsthorne.github.io/north-pole-ops/)
+- **The North Pole Ledger**, the elves' own record books, with paper, ink, rubber stamps and handwriting: [liamrawsthorne.github.io/north-pole-ops/christmas](https://liamrawsthorne.github.io/north-pole-ops/christmas/)
+
+Each links to the same page in the other, and anything changed in one shows up in the other.
 
 ## The six tools
 
@@ -34,7 +39,10 @@ Santa reaches each time zone at its local midnight, so the night runs west in 27
 
 A [shadcn/ui](https://ui.shadcn.com) dashboard: React, Vite, Tailwind CSS and Radix, with the sidebar layout, cards, tables and form controls from shadcn's components. Pages use hash routes (`#/wishline`), so they work on GitHub Pages without server rewrites. There's a light and a dark theme.
 
-- `src/pages/`: the overview and one page per tool
+The Ledger is a second entry point (`christmas/index.html`, `src/christmas/`) with its own stylesheet and self-hosted fonts (IM Fell English, EB Garamond, Courier Prime and Caveat). It doesn't use shadcn or Tailwind, and uses native form controls instead.
+
+- `src/pages/`: the dashboard's overview and one page per tool
+- `src/christmas/`: the Ledger's contents page and six folios
 - `src/components/`: the sidebar, header and stat cards; `src/components/ui/` holds the shadcn components
 - `src/lib/data.js`: the sample families and starting data
 - `src/lib/store.js` and `src/lib/use-demo.ts`: the demo state in local storage, shared by every page
@@ -53,7 +61,7 @@ Settings > Pages > Build and deployment > Source: **GitHub Actions**. Then push 
 
 ```
 npm install
-npm run dev       # then open the address it prints
+npm run dev       # then open the address it prints; the Ledger is at /christmas/
 npm test          # the logic tests
 npm run build     # the production build, in dist/
 ```

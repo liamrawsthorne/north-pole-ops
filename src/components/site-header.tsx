@@ -1,4 +1,4 @@
-import { MoonIcon, SunIcon } from "lucide-react"
+import { BookOpenIcon, MoonIcon, SunIcon } from "lucide-react"
 import { useTheme } from "next-themes"
 
 import {
@@ -56,6 +56,13 @@ export function SiteHeader({ page }: { page: PageId }) {
           </BreadcrumbList>
         </Breadcrumb>
         <div className="ml-auto flex items-center gap-2">
+          <Button variant="outline" size="sm" asChild>
+            <a href={`christmas/${page === "overview" ? "#/" : `#/${page}`}`}>
+              <BookOpenIcon />
+              <span className="hidden sm:inline">Christmas version</span>
+              <span className="sm:hidden">Christmas</span>
+            </a>
+          </Button>
           <ThemeToggle />
         </div>
       </div>
